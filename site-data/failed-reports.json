@@ -1,0 +1,239 @@
+{
+  "generated_utc": "2026-11-29T03:52:00Z",
+  "source_note": "Compiled strictly from publicly cleared records on Atlas3DSS/nulspec main (9cfa4d5). Excludes in-flight and non-publication-authorized studies.",
+  "synthesis_md": "public/reports/everything-nul-has-learned.md",
+  "reports": [
+    {
+      "id": "slm-rl-70m-exact-rollback-failure",
+      "title": "Pythia-70M TinyStories Exact-Code Rollback Collapse (arXiv:2607.25091)",
+      "date": "2026-07-30",
+      "area": "rl-posttraining",
+      "outcome": "failed",
+      "one_line": "Released Pythia-70M TinyStories PPO aborted at step 50 after 45 finite updates because weight-only rollbacks left corrupted optimizer moments intact.",
+      "what_we_learned": "Restoring weights without resetting Adam moments guarantees repeat divergence on subsequent PPO steps. Merging SFT before reward LoRA, using float32 reward inference, and resetting optimizer moments let a follow-up run reach 249 of 250 updates, but 226 updates kept negative KL and paired evaluation stayed null.",
+      "numbers": [
+        {
+          "label": "Exact finite / attempted PPO updates",
+          "value": "45 / 50"
+        },
+        {
+          "label": "Follow-up finite / attempted updates",
+          "value": "249 / 250"
+        },
+        {
+          "label": "Follow-up paired delta (p-value)",
+          "value": "-0.084 (p = 0.691)"
+        },
+        {
+          "label": "Follow-up negative-KL updates",
+          "value": "226 / 249"
+        }
+      ],
+      "source": {
+        "public_url": "https://github.com/Atlas3DSS/nulspec/blob/9cfa4d5cb4a65ce210580e3605bb5ec7bbecb0fa/paper_repro/REPORT.md",
+        "sha256": "137cbda1b37f3302786b5d88f559e250dc7d64a7a025c038f75013330b517ea8"
+      },
+      "body_md": "public/reports/slm-rl-70m-exact-rollback-failure.md",
+      "record_type": "pilot_superseded_by_study"
+    },
+    {
+      "id": "slm-rl-410m-paired-null",
+      "title": "Pythia-410M TinyStories Paired Null and BF16 Reward Drift (arXiv:2607.25091)",
+      "date": "2026-07-30",
+      "area": "rl-posttraining",
+      "outcome": "null_result",
+      "one_line": "Pythia-410M reproduced the published marginal delta (+1.140 vs +1.355) yet produced zero paired same-prompt reward gain (-0.128, p=0.683 exact; -0.014, p=0.956 paper-faithful).",
+      "what_we_learned": "Comparing two unseeded marginal prompt samples masked zero improvement on identical held-out prompts. Separately, bfloat16 reward scoring shifted per-example rewards by up to 1.1172 across batch shapes (0.000734 in float32), and train_reward.py overwrote the SFT default adapter in PEFT 0.18.1.",
+      "numbers": [
+        {
+          "label": "Exact release-style delta (vs paper)",
+          "value": "+1.140 (vs +1.355)"
+        },
+        {
+          "label": "Exact paired delta [95% CI]",
+          "value": "-0.128 [-0.759, +0.480]"
+        },
+        {
+          "label": "Paper-faithful paired delta [95% CI]",
+          "value": "-0.014 [-0.503, +0.476]"
+        },
+        {
+          "label": "Max BF16 vs FP32 batch-shape reward shift",
+          "value": "1.1172 vs 0.000734"
+        }
+      ],
+      "source": {
+        "public_url": "https://github.com/Atlas3DSS/nulspec/blob/9cfa4d5cb4a65ce210580e3605bb5ec7bbecb0fa/paper_repro/REPORT.md",
+        "sha256": "137cbda1b37f3302786b5d88f559e250dc7d64a7a025c038f75013330b517ea8"
+      },
+      "body_md": "public/reports/slm-rl-410m-paired-null.md",
+      "record_type": "pilot_superseded_by_study"
+    },
+    {
+      "id": "slm-rl-full-matrix-2607-25091",
+      "title": "SLM-RL-Agents 30-Arm Matrix: Partial Reproduction Only (arXiv:2607.25091)",
+      "date": "2026-08-05",
+      "area": "rl-posttraining",
+      "outcome": "partially_reproduced",
+      "one_line": "Across all 30 registered arms (15 released-code Track R, 15 manuscript-bundled Track M), Track R matched 12/15 aggregate deltas inside conditional prompt CIs, yet 21/30 directional arm verdicts remained inconclusive and the SFT PPL < 20 rule failed in Track M.",
+      "what_we_learned": "Aggregate interval overlap does not establish stable PPO convergence or a universal headroom threshold. Track R reached 250 steps in 11/15 arms (1/15 Holm p < 0.05) and Track M in 12/15 (6/15 Holm p < 0.05, three with SFT PPL >= 20), with unshared reward calibration preventing cross-track quality comparisons.",
+      "numbers": [
+        {
+          "label": "Published deltas in Track R / M CIs",
+          "value": "12/15 Track R, 5/15 Track M"
+        },
+        {
+          "label": "Track R arm verdicts (MATCH / DIVERGES / INCONC)",
+          "value": "4 / 1 / 10"
+        },
+        {
+          "label": "Track M arm verdicts (MATCH / DIVERGES / INCONC)",
+          "value": "3 / 1 / 11"
+        },
+        {
+          "label": "250-step completion (Track R / Track M)",
+          "value": "11/15 / 12/15"
+        }
+      ],
+      "source": {
+        "public_path": "site-data/publications/study-260725091.json",
+        "sha256": "1692ff4fc0977d255f14b055063e542bb92ce7c6008ffc892ad93a28ae941d31"
+      },
+      "body_md": "public/reports/slm-rl-full-matrix-2607-25091.md",
+      "record_type": "completed_study"
+    },
+    {
+      "id": "slm-rl-qwen-judge-position-bias",
+      "title": "Blinded Qwen3.6-27B Quality Judge Position Bias (arXiv:2607.25091 Extension)",
+      "date": "2026-08-04",
+      "area": "automated-evaluation",
+      "outcome": "failed",
+      "one_line": "A blinded 27B Qwen pairwise quality judge passed 50-pair calibration (0.98) then flipped verdicts on 14 to 53 of 200 swapped experimental pairs and failed outer-teacher audit at 0.32 reliability.",
+      "what_we_learned": "High calibration accuracy on clear pairs does not prevent severe order sensitivity on close continuations: Qwen selected raw position A 514 times versus B 325 times and rated consistent corrected-410m PPO completions below SFT (0.4048 win rate, p=0.0212).",
+      "numbers": [
+        {
+          "label": "Outer-teacher reviewer reliability",
+          "value": "0.32 (fail)"
+        },
+        {
+          "label": "Calibration win rate (flips)",
+          "value": "49/50 = 0.98 (0 flips)"
+        },
+        {
+          "label": "Position-inconsistent experimental pairs",
+          "value": "14 to 53 / 200 per arm"
+        },
+        {
+          "label": "Consistent corrected-410m PPO win rate",
+          "value": "0.4048 (55 PPO / 83 SFT / 9 ties, p=0.0212)"
+        }
+      ],
+      "source": {
+        "public_path": "extension/artifacts/outer_teacher_audit.json",
+        "sha256": "10d2207bfba3770931fa9721adf8e9cacb081606f5203f85ba5040f93163eb5a"
+      },
+      "body_md": "public/reports/slm-rl-qwen-judge-position-bias.md",
+      "record_type": "judge_audit"
+    },
+    {
+      "id": "fr-20260801-001-fable-refusal-gate",
+      "title": "Fable Safeguard Refusal & Initial Supplemental Gate Failure (FR-20260801-001)",
+      "date": "2026-08-01",
+      "area": "release-governance",
+      "outcome": "failed",
+      "one_line": "Anthropic claude-fable-5 refused a 603,683-byte review packet under provider category bio with 0 findings ($3.224742 charged), and the initial GLM-5.2/Kimi-K3 backup pair failed on schema and 16k-token truncation.",
+      "what_we_learned": "Safeguard refusals on benign computational replications impose full charges without scientific signal, while uncalibrated output budgets truncate reasoning-heavy checks. Concurrent calibrated GLM-5.2 and Kimi-K3 passes completed all eight checks, leading NULSPEC to retire per-paper Fable on 2026-08-02.",
+      "numbers": [
+        {
+          "label": "Fable charge / findings",
+          "value": "$3.224742 / 0 findings"
+        },
+        {
+          "label": "Failed primary Kimi truncation",
+          "value": "13,452 / 16,000 tokens ($1.123173)"
+        },
+        {
+          "label": "Calibrated GLM-5.2 valid PASS cost",
+          "value": "$0.046745 (low) / $0.157606 (high)"
+        },
+        {
+          "label": "Calibrated Kimi-K3 valid PASS cost",
+          "value": "$0.534315 (low) / $0.742362 (high)"
+        }
+      ],
+      "source": {
+        "public_path": "site-data/fable-refusals.json",
+        "sha256": "f82563f6b17c515149192fd509df5ebbc242050c1a885796afa7fcab26b2a2eb"
+      },
+      "body_md": "public/reports/operational-failures-review-and-intake.md",
+      "record_type": "refusal_record"
+    },
+    {
+      "id": "conformal-agent-2605-06788-intake-rejected",
+      "title": "Intake Rejection: Conformal Agent Error Attribution (arXiv:2605.06788)",
+      "date": "2026-07-30",
+      "area": "intake-audit",
+      "outcome": "rejected_at_intake",
+      "one_line": "Pre-compute repository audit rejected arXiv:2605.06788 after finding zero tracked processed data, scores, results, tags, or releases (0.1 human-hours, $0 GPU spend).",
+      "what_we_learned": "Enforcing artifact-availability checks before launching compute eliminates unrecoverable baseline runs when published code omits empirical score tables and processed datasets.",
+      "numbers": [
+        {
+          "label": "Tracked score / data artifacts",
+          "value": "0"
+        },
+        {
+          "label": "Final audit cost",
+          "value": "0.1 human-hours, 0 GPU-hours, $0"
+        }
+      ],
+      "source": {
+        "public_path": "site-data/public-archive/data/selection-ledger.json",
+        "sha256": "40b50d04bf9b51fc7f47b432d61523f310e5cb675e3115b6878c069cf590cacb"
+      },
+      "body_md": "public/reports/operational-failures-review-and-intake.md",
+      "record_type": "intake_rejection"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "paired-same-prompt-evaluation",
+      "statement": "Marginal reward deltas and unseeded normal-approximation win rates can report large gains (+1.140 to +1.355) when seeded same-prompt evaluation shows zero improvement (-0.128, p=0.683; -0.014, p=0.956).",
+      "from_reports": [
+        "slm-rl-410m-paired-null",
+        "slm-rl-full-matrix-2607-25091"
+      ]
+    },
+    {
+      "id": "separate-code-vs-manuscript-tracks",
+      "statement": "Released repositories frequently conflict with manuscript specifications (adapter overwrites, mixed-precision drift); preserve separate Track R and Track M benchmarks instead of silently patching a primary reproduction.",
+      "from_reports": [
+        "slm-rl-70m-exact-rollback-failure",
+        "slm-rl-410m-paired-null",
+        "slm-rl-full-matrix-2607-25091"
+      ]
+    },
+    {
+      "id": "loss-contract-and-rollback-invariants",
+      "statement": "API and precision mismatches impersonate algorithmic behavior: weight-only rollbacks without optimizer resets cause immediate re-corruption, and bfloat16 batching shifts individual rewards by up to 1.1172 (vs 0.000734 in float32).",
+      "from_reports": [
+        "slm-rl-70m-exact-rollback-failure",
+        "slm-rl-410m-paired-null"
+      ]
+    },
+    {
+      "id": "order-swap-and-outer-audit-required",
+      "statement": "Clean calibration performance (49/50 = 0.98) does not guarantee invariance on real policy outputs: blinded local 27B evaluation showed first-position bias (514 A vs 325 B, 0.32 reliability) and required outer-teacher verification.",
+      "from_reports": [
+        "slm-rl-qwen-judge-position-bias"
+      ]
+    },
+    {
+      "id": "guardrail-and-budget-isolated-release-gates",
+      "statement": "Automated release gates must tolerate provider safety refusals at zero scientific weight, calibrate reasoning-token budgets before failing schemas, keep external GLM/Kimi audits concurrent and bounded, and audit repository artifact availability before allocating GPUs.",
+      "from_reports": [
+        "fr-20260801-001-fable-refusal-gate",
+        "conformal-agent-2605-06788-intake-rejected"
+      ]
+    }
+  ]
+}

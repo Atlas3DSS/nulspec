@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { SiteFoot } from "@/components/site-foot";
+import { SiteTop } from "@/components/site-top";
 import publicData from "@/site-data/random-acts/random-acts.public.json";
 import { ActsDashboard, type ActsDoc } from "./acts-dashboard";
 import styles from "./acts.module.css";
@@ -19,12 +20,11 @@ export const metadata: Metadata = {
 export default function ActsPage() {
   return (
     <>
-      <header className={styles.banner}>
-        <Link href="/" aria-label="NULSPEC home">NULSPEC</Link>
-      </header>
+      <SiteTop />
       <main className={styles.page}>
         <ActsDashboard initial={publicData as ActsDoc} />
       </main>
+      <SiteFoot />
     </>
   );
 }

@@ -209,7 +209,54 @@ for (const chart of [
   }
 }
 
-for (const [label, html] of [["home", home], ["post", post]]) {
+const failedReports = JSON.parse(
+  await readFile(resolve(root, "site-data/failed-reports.json"), "utf8"),
+);
+const reportsIndex = await readFile(resolve(outputDirectory, "reports/index.html"), "utf8");
+const learned = await readFile(resolve(outputDirectory, "learned/index.html"), "utf8");
+for (const report of failedReports.reports) {
+  const page = await readFile(
+    resolve(outputDirectory, "reports", report.id, "index.html"),
+    "utf8",
+  ).catch(() => null);
+  if (!page) {
+    throw new Error(`generated site omits the failed report page: ${report.id}`);
+  }
+  if (!reportsIndex.includes(`/reports/${report.id}/`)) {
+    throw new Error(`failed reports index does not link to: ${report.id}`);
+  }
+}
+for (const lesson of failedReports.lessons) {
+  if (!learned.includes(`id="${lesson.id}"`)) {
+    throw new Error(`lessons page omits lesson: ${lesson.id}`);
+  }
+}
+for (const route of ["/reports/", "/learned/"]) {
+  if (!home.includes(`href="${route}"`)) {
+    throw new Error(`generated home page does not link to ${route}`);
+  }
+}
+
+const sisterLinks = [
+  "https://atlas3dss.com/atlas-3d-ml/",
+  "https://atlas3dss.com/",
+  "https://monkeyalignment.com/",
+];
+for (const path of relativeFiles.filter((file) => file.endsWith(".html"))) {
+  const html = await readFile(resolve(outputDirectory, path), "utf8");
+  for (const link of sisterLinks) {
+    if (!html.includes(`href="${link}"`)) {
+      throw new Error(`${path} does not link to the sister site ${link}`);
+    }
+  }
+}
+
+for (const [label, html] of [
+  ["home", home],
+  ["post", post],
+  ["failed reports", reportsIndex],
+  ["lessons", learned],
+]) {
   if (/noindex|nofollow/i.test(html)) {
     throw new Error(`${label} unexpectedly blocks search indexing`);
   }
@@ -224,5 +271,5 @@ if (/Disallow:\s*\//i.test(robots)) {
 }
 
 console.log(
-  `validated minimal journal output in ${relativeFiles.length} files with 61 hash-bound H3 videos`,
+  `validated journal output in ${relativeFiles.length} files with 61 hash-bound H3 videos and ${failedReports.reports.length} failed report pages`,
 );

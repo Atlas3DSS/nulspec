@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { SiteFoot } from "@/components/site-foot";
+import { SiteTop } from "@/components/site-top";
 import integerBoundaryManifest from "@/public/blog/scheduling-is-all-you-need/integer-boundary-sweep/manifest.json";
 import {
   IntegerBoundaryGalleries,
@@ -241,9 +242,7 @@ function Family({ family }: { family: BatteryCase["family"] }) {
 export default function H3SamplerPaths() {
   return (
     <ComparisonProvider>
-      <header className={styles.siteBanner}>
-        <Link href="/">NULSPEC</Link>
-      </header>
+      <SiteTop />
       <main className={styles.page}>
         <header className={styles.hero}>
           <div className={styles.shell}>
@@ -329,6 +328,7 @@ export default function H3SamplerPaths() {
           <RelatedWork />
         </div>
       </main>
+      <SiteFoot />
     </ComparisonProvider>
   );
 }

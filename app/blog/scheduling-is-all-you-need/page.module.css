@@ -1,21 +1,5 @@
-.siteBanner {
-  display: flex;
-  align-items: center;
-  min-height: 68px;
-  padding: 0 max(24px, calc((100vw - 1380px) / 2));
-  border-bottom: 1px solid var(--rule);
-  background: rgb(10 14 18 / 86%);
-}
-
-.siteBanner a {
-  color: var(--accent);
-  font: 800 0.78rem/1 ui-monospace, "SFMono-Regular", Consolas, monospace;
-  letter-spacing: 0.22em;
-  text-decoration: none;
-}
-
 .page {
-  min-height: calc(100vh - 68px);
+  min-height: 70vh;
 }
 
 .shell {
@@ -31,17 +15,17 @@
 .kicker {
   margin: 0 0 14px;
   color: var(--accent);
-  font: 700 0.73rem/1.4 ui-monospace, "SFMono-Regular", Consolas, monospace;
-  letter-spacing: 0.11em;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
 }
 
 .hero h1 {
-  max-width: 18ch;
+  max-width: 20ch;
   margin: 0;
-  font-size: clamp(3rem, 7vw, 7rem);
-  line-height: 0.96;
-  letter-spacing: -0.065em;
+  font-size: clamp(38px, 5vw, 62px);
 }
 
 .lede {
@@ -322,13 +306,13 @@
   overflow: hidden;
   border: 1px solid var(--rule);
   background:
-    linear-gradient(145deg, rgb(92 232 255 / 4%), transparent 34%),
+    linear-gradient(145deg, rgb(130 194 50 / 4%), transparent 34%),
     var(--surface);
 }
 
 .timingChart:nth-child(2) {
   background:
-    linear-gradient(145deg, rgb(114 228 173 / 4%), transparent 34%),
+    linear-gradient(145deg, rgb(130 194 50 / 4%), transparent 34%),
     var(--surface);
 }
 
@@ -386,7 +370,7 @@
   display: block;
   width: 100%;
   height: auto;
-  background: rgb(7 11 15 / 70%);
+  background: rgb(13 16 18 / 70%);
 }
 
 .timingChartGridline {
@@ -408,7 +392,7 @@
 }
 
 .timingChartAxisLabel {
-  fill: #c3ced5;
+  fill: #c9d1d4;
   font-size: 10px;
   font-weight: 750;
   letter-spacing: 0.065em;
@@ -571,9 +555,9 @@
   border: 1px solid var(--rule);
   border-top: 6px solid var(--accent);
   background:
-    linear-gradient(145deg, rgb(92 232 255 / 5%), transparent 36%),
+    linear-gradient(145deg, rgb(130 194 50 / 5%), transparent 36%),
     var(--surface);
-  box-shadow: 8px 8px 0 rgb(38 55 68 / 50%);
+  box-shadow: 8px 8px 0 rgb(85 109 121 / 50%);
 }
 
 .replicationLead h3 {
@@ -656,9 +640,9 @@
   border: 1px solid var(--rule);
   border-top: 6px solid var(--green);
   background:
-    linear-gradient(145deg, rgb(114 228 173 / 5%), transparent 36%),
+    linear-gradient(145deg, rgb(130 194 50 / 5%), transparent 36%),
     var(--surface);
-  box-shadow: 8px 8px 0 rgb(38 55 68 / 50%);
+  box-shadow: 8px 8px 0 rgb(85 109 121 / 50%);
 }
 
 .focusPairsHeading {
@@ -864,15 +848,15 @@
   border: 1px solid var(--rule);
   border-top: 5px solid var(--accent);
   background:
-    linear-gradient(145deg, rgb(92 232 255 / 4%), transparent 32%),
+    linear-gradient(145deg, rgb(130 194 50 / 4%), transparent 32%),
     var(--surface);
-  box-shadow: 8px 8px 0 rgb(38 55 68 / 50%);
+  box-shadow: 8px 8px 0 rgb(85 109 121 / 50%);
 }
 
 .sweepFamily:nth-child(2) {
   border-top-color: var(--green);
   background:
-    linear-gradient(145deg, rgb(114 228 173 / 4%), transparent 32%),
+    linear-gradient(145deg, rgb(130 194 50 / 4%), transparent 32%),
     var(--surface);
 }
 
@@ -1123,7 +1107,7 @@
 
 .relatedWorkCopy a {
   color: var(--accent);
-  text-decoration-color: rgb(92 232 255 / 48%);
+  text-decoration-color: rgb(130 194 50 / 48%);
   text-underline-offset: 0.18em;
 }
 
@@ -1147,7 +1131,7 @@
   border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
   color: var(--muted);
-  background: rgb(10 14 18 / 88%);
+  background: rgb(20 24 27 / 88%);
   cursor: pointer;
   font: 750 0.64rem/1.2 ui-monospace, "SFMono-Regular", Consolas, monospace;
   letter-spacing: 0.055em;
@@ -1165,7 +1149,7 @@
 .compareToggle:hover,
 .compareToggleSelected {
   color: var(--text);
-  background: rgb(92 232 255 / 9%);
+  background: rgb(130 194 50 / 9%);
 }
 
 .compareToggleSelected {
@@ -1218,7 +1202,7 @@
   height: 100%;
   padding: 0;
   border: 0;
-  background: rgb(3 7 10 / 78%);
+  background: rgb(13 16 18 / 78%);
   cursor: default;
 }
 
@@ -1236,7 +1220,7 @@
   border-top: 6px solid var(--accent);
   color: var(--text);
   background:
-    linear-gradient(145deg, rgb(92 232 255 / 6%), transparent 34%),
+    linear-gradient(145deg, rgb(130 194 50 / 6%), transparent 34%),
     var(--background);
   box-shadow: 12px 12px 0 rgb(0 0 0 / 48%);
 }
@@ -1250,7 +1234,7 @@
   gap: 18px;
   padding: 17px 20px;
   border-bottom: 1px solid var(--rule);
-  background: rgb(17 24 31 / 94%);
+  background: rgb(29 35 39 / 94%);
 }
 
 .compareWindowHeader p,
@@ -1368,9 +1352,6 @@
 }
 
 @media (min-width: 861px) {
-  .siteBanner {
-    min-height: 54px;
-  }
 
   .page {
     min-height: calc(100vh - 54px);
@@ -1576,9 +1557,9 @@
     border: 1px solid var(--rule);
     border-top: 5px solid var(--accent);
     background:
-      linear-gradient(145deg, rgb(92 232 255 / 5%), transparent 42%),
+      linear-gradient(145deg, rgb(130 194 50 / 5%), transparent 42%),
       var(--surface);
-    box-shadow: 6px 6px 0 rgb(38 55 68 / 58%);
+    box-shadow: 6px 6px 0 rgb(85 109 121 / 58%);
   }
 
   .method {
@@ -1591,7 +1572,7 @@
     grid-row: 1;
     border-top-color: var(--green);
     background:
-      linear-gradient(145deg, rgb(114 228 173 / 5%), transparent 42%),
+      linear-gradient(145deg, rgb(130 194 50 / 5%), transparent 42%),
       var(--surface);
   }
 
@@ -1726,7 +1707,7 @@
 
   .sweepFamily {
     padding: 16px;
-    box-shadow: 5px 5px 0 rgb(38 55 68 / 50%);
+    box-shadow: 5px 5px 0 rgb(85 109 121 / 50%);
   }
 
   .sweepPager {
@@ -1797,7 +1778,7 @@
 
   .replicationCard {
     padding: 16px;
-    box-shadow: 5px 5px 0 rgb(38 55 68 / 50%);
+    box-shadow: 5px 5px 0 rgb(85 109 121 / 50%);
   }
 
   .replicationContract div {
@@ -1821,7 +1802,7 @@
   .focusPairs {
     margin: 50px 0 58px;
     padding: 16px;
-    box-shadow: 5px 5px 0 rgb(38 55 68 / 50%);
+    box-shadow: 5px 5px 0 rgb(85 109 121 / 50%);
   }
 
   .focusPairsHeading h2 {

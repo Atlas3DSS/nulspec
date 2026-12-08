@@ -214,6 +214,7 @@ const failedReports = JSON.parse(
 );
 const reportsIndex = await readFile(resolve(outputDirectory, "reports/index.html"), "utf8");
 const learned = await readFile(resolve(outputDirectory, "learned/index.html"), "utf8");
+const questions = await readFile(resolve(outputDirectory, "questions/index.html"), "utf8");
 for (const report of failedReports.reports) {
   const page = await readFile(
     resolve(outputDirectory, "reports", report.id, "index.html"),
@@ -231,9 +232,23 @@ for (const lesson of failedReports.lessons) {
     throw new Error(`lessons page omits lesson: ${lesson.id}`);
   }
 }
-for (const route of ["/reports/", "/learned/"]) {
+for (const route of ["/reports/", "/learned/", "/questions/"]) {
   if (!home.includes(`href="${route}"`)) {
     throw new Error(`generated home page does not link to ${route}`);
+  }
+}
+
+for (const marker of [
+  'id="q1-error-smearing-representations"',
+  "https://doi.org/10.1145/278298.278306",
+  "https://doi.org/10.1145/1236457.1236459",
+  "https://doi.org/10.1080/00411457108231446",
+  "https://doi.org/10.5479/sil.440357.39088007406663",
+  "https://doi.org/10.1145/146585.146609",
+  "https://github.com/Atlas3DSS/nulspec/issues/new",
+]) {
+  if (!questions.includes(marker)) {
+    throw new Error(`open frontier questions page omits required content: ${marker}`);
   }
 }
 
@@ -256,6 +271,7 @@ for (const [label, html] of [
   ["post", post],
   ["failed reports", reportsIndex],
   ["lessons", learned],
+  ["open questions", questions],
 ]) {
   if (/noindex|nofollow/i.test(html)) {
     throw new Error(`${label} unexpectedly blocks search indexing`);

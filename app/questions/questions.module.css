@@ -1,0 +1,516 @@
+/* Scoped styles for /questions/, reusing the mainline Atlas tokens and .rep-* shell in globals.css. */
+
+.registryBar {
+  display: grid;
+  grid-template-columns: 0.88fr repeat(3, minmax(0, 1fr));
+  margin-top: 8px;
+  border: 1px solid rgb(85 109 121 / 45%);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.registryCell {
+  padding: 22px 24px;
+  border-left: 1px solid var(--rule);
+}
+
+.registryCell:first-child {
+  border-left: 0;
+}
+
+.registryCell p {
+  margin: 0;
+}
+
+.registryFigure {
+  color: var(--accent);
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.registryLabel {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.registryMeta {
+  margin-top: 10px;
+  color: #8e999e;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.registryMeta time {
+  white-space: nowrap;
+}
+
+.registryHead {
+  color: var(--light);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.registryDetail {
+  margin-top: 8px;
+  color: var(--body);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.externalBtn {
+  gap: 8px;
+}
+
+:global(.rep) .secondaryBtn {
+  color: var(--text);
+  text-decoration: none;
+}
+
+:global(.rep) .secondaryBtn:hover,
+:global(.rep) .secondaryBtn:focus-visible {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.questionList {
+  display: grid;
+  gap: 28px;
+  padding: 28px 0 0;
+}
+
+.questionCard {
+  display: grid;
+  gap: 26px;
+  min-width: 0;
+  scroll-margin-top: 90px;
+}
+
+.questionCard > * {
+  min-width: 0;
+}
+
+.questionHead {
+  display: grid;
+  gap: 12px;
+}
+
+.questionBadge {
+  padding: 4px 12px;
+  border-radius: 999px;
+  color: var(--background);
+  background: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.statusTag {
+  padding: 4px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+:global(.rep-card) .questionTitle {
+  margin: 4px 0 0;
+  font-size: clamp(24px, 2.8vw, 34px);
+  line-height: 1.12;
+}
+
+.questionSubtitle {
+  color: var(--light);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.domainList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.domainTag {
+  padding: 3px 10px;
+  border: 1px solid rgb(85 109 121 / 75%);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.sectionBlock {
+  display: grid;
+  gap: 14px;
+  padding-top: 22px;
+  border-top: 1px solid var(--rule);
+}
+
+:global(.rep-card) .sectionHeading {
+  margin: 0;
+  color: var(--light);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.prose {
+  display: grid;
+  gap: 14px;
+  max-width: 78ch;
+  color: var(--body);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.prose strong {
+  color: var(--text);
+}
+
+.inlineCode {
+  padding: 1px 6px;
+  border-radius: 5px;
+  color: var(--text);
+  background: var(--inset);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+}
+
+:global(.rep) .inlineCite {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+:global(.rep) .noteLink {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+.tripleGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.subCard {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  min-width: 0;
+  padding: 18px 20px;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--inset);
+  overflow-wrap: anywhere;
+}
+
+.subCardKicker {
+  color: var(--accent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.subCardTitle {
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.subCardBody {
+  color: var(--body);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.subCardBody .inlineCode {
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.subCardCite {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.openCallout {
+  display: grid;
+  gap: 18px;
+  padding: clamp(20px, 3vw, 28px);
+  border: 1px solid var(--rule-green);
+  border-left: 4px solid var(--accent);
+  border-radius: 14px;
+  background: var(--inset);
+}
+
+.openPrompt {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(18px, 2vw, 21px);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.openPrompt em {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.invitationBox {
+  display: grid;
+  gap: 14px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+
+.invitationText {
+  color: var(--body);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.invitationActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  align-items: center;
+}
+
+.smallActionLink {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Compact Release Check Scope & Disclosed Residual Limits */
+.ledgerBox {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  padding: clamp(18px, 2.5vw, 24px);
+  border: 1px solid rgb(85 109 121 / 55%);
+  border-radius: 14px;
+  background: var(--inset);
+}
+
+.ledgerStats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ledgerStat {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.ledgerStatLabel {
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.ledgerStatFigure {
+  color: var(--accent);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.ledgerStatNote {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.ledgerLimitsWrap {
+  display: grid;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+
+.ledgerSubhead {
+  color: var(--light);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ledgerLimits {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 20px;
+  color: var(--body);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.ledgerLimits li::marker {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.ledgerWarranty {
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.ledgerWarranty strong {
+  color: var(--light);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+}
+
+/* References */
+.refList {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: ref;
+}
+
+.refItem {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 4px 12px;
+  padding: 13px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--inset);
+  counter-increment: ref;
+  scroll-margin-top: 96px;
+}
+
+.refItem:target {
+  border-color: var(--accent);
+}
+
+.refItem::before {
+  color: var(--accent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+  content: "[" counter(ref) "]";
+}
+
+.refBody {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.refCitation {
+  color: var(--body);
+  font-size: 15px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.refCitation strong {
+  color: var(--text);
+}
+
+.refLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  align-items: baseline;
+  font-size: 13px;
+}
+
+.doiLink {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.refNote {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 900px) {
+  .registryBar {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .registryCell:nth-child(odd) {
+    border-left: 0;
+  }
+
+  .registryCell:nth-child(n + 3) {
+    border-top: 1px solid var(--rule);
+  }
+
+  .tripleGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .ledgerStats {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .registryBar {
+    grid-template-columns: 1fr;
+  }
+
+  .registryCell {
+    border-top: 1px solid var(--rule);
+    border-left: 0;
+  }
+
+  .registryCell:first-child {
+    border-top: 0;
+  }
+}

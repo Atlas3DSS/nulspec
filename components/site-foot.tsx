@@ -31,6 +31,9 @@ export function SiteFoot() {
               <Link href="/learned/">What NUL has learned</Link>
             </li>
             <li>
+              <Link href="/questions/">Open frontier questions</Link>
+            </li>
+            <li>
               <Link href="/acts/">Random acts of science</Link>
             </li>
             <li>

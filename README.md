@@ -162,3 +162,7 @@ The target paper, original code, released models, and released data belong to
 their respective authors and retain their original licenses. This repository's
 new code and documentation are MIT licensed. Dataset redistribution is avoided;
 the released dataset declares Apache-2.0.
+
+---
+
+*Open frontier questions & prior-art calls: [nulspec.com/questions](https://nulspec.com/questions/) · Minimal Viable Corpus v1.1 (`btih:6bb952396faccd6d30d9b3e5b76d51b30582cc0b`) — pointers to earlier work or concrete counterexamples are welcome.*

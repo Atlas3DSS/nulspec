@@ -86,7 +86,12 @@
 .questionCard {
   display: grid;
   gap: 26px;
+  min-width: 0;
   scroll-margin-top: 90px;
+}
+
+.questionCard > * {
+  min-width: 0;
 }
 
 .questionHead {
@@ -213,10 +218,12 @@
   display: grid;
   gap: 8px;
   align-content: start;
+  min-width: 0;
   padding: 18px 20px;
   border: 1px solid var(--rule);
   border-radius: 14px;
   background: var(--inset);
+  overflow-wrap: anywhere;
 }
 
 .subCardKicker {
@@ -299,9 +306,110 @@
   font-weight: 700;
 }
 
+/* Compact Release Check Scope & Disclosed Residual Limits */
+.ledgerBox {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  padding: clamp(18px, 2.5vw, 24px);
+  border: 1px solid rgb(85 109 121 / 55%);
+  border-radius: 14px;
+  background: var(--inset);
+}
+
+.ledgerStats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ledgerStat {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.ledgerStatLabel {
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.ledgerStatFigure {
+  color: var(--accent);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.ledgerStatNote {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.ledgerLimitsWrap {
+  display: grid;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+
+.ledgerSubhead {
+  color: var(--light);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ledgerLimits {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 20px;
+  color: var(--body);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.ledgerLimits li::marker {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.ledgerWarranty {
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.ledgerWarranty strong {
+  color: var(--light);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+}
+
+/* References */
 .refList {
   display: grid;
-  gap: 12px;
+  gap: 10px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -310,9 +418,9 @@
 
 .refItem {
   display: grid;
-  grid-template-columns: 28px minmax(0, 1fr);
+  grid-template-columns: 32px minmax(0, 1fr);
   gap: 4px 12px;
-  padding: 14px 16px;
+  padding: 13px 16px;
   border: 1px solid var(--rule);
   border-radius: 12px;
   background: var(--inset);
@@ -335,7 +443,7 @@
 
 .refBody {
   display: grid;
-  gap: 6px;
+  gap: 5px;
   min-width: 0;
 }
 
@@ -353,7 +461,7 @@
 .refLinks {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 16px;
+  gap: 6px 16px;
   align-items: baseline;
   font-size: 13px;
 }
@@ -384,6 +492,10 @@
   }
 
   .tripleGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .ledgerStats {
     grid-template-columns: 1fr;
   }
 }

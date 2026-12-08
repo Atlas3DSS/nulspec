@@ -239,12 +239,31 @@ for (const route of ["/reports/", "/learned/", "/questions/"]) {
 }
 
 for (const marker of [
-  'id="q1-error-smearing-representations"',
+  'id="q1-silent-errors-cheap-to-detect"',
+  "When Can a Workflow Make Silent Errors Cheap to Detect?",
+  "Release check scope and disclosed residual limits",
+  "18/18 listed DOI records matched Crossref API metadata",
+  "certifies_zero_unknowns: false",
+  "https://doi.org/10.1145/273865.273901",
   "https://doi.org/10.1145/278298.278306",
+  "https://doi.org/10.1145/200836.200880",
+  "https://doi.org/10.1145/73007.73015",
+  "https://doi.org/10.1109/TAC.1984.1103593",
+  "https://doi.org/10.1145/351240.351266",
   "https://doi.org/10.1145/1236457.1236459",
+  "https://doi.org/10.1007/3-540-09526-8_5",
+  "https://doi.org/10.1145/285055.285060",
+  "https://doi.org/10.1002/j.1538-7305.1950.tb00463.x",
+  "https://doi.org/10.1126/science.2683079",
+  "https://doi.org/10.1109/TC.1984.1676475",
+  "https://doi.org/10.1109/TSE.1986.6312924",
+  "https://doi.org/10.1145/263699.263712",
   "https://doi.org/10.1080/00411457108231446",
+  "https://eudml.org/doc/59024",
   "https://doi.org/10.5479/sil.440357.39088007406663",
+  "https://doi.org/10.1109/9.412626",
   "https://doi.org/10.1145/146585.146609",
+  "https://doi.org/10.1126/science.1209038",
   "https://github.com/Atlas3DSS/nulspec/issues/new",
 ]) {
   if (!questions.includes(marker)) {

@@ -16,7 +16,7 @@ import styles from "./questions.module.css";
 export const dynamic = "force-static";
 
 const description =
-  "Standalone registry of hard cross-domain questions NULSPEC does not know how to solve, with prior foundations, failed naive fixes, precedents, and verified citations.";
+  "Standalone registry of hard cross-domain questions NULSPEC does not know how to solve, with prior foundations, adjacent literature, Crossref-verified citations, and an explicit residual-limit ledger.";
 
 export const metadata: Metadata = {
   title: "Open frontier questions",
@@ -103,7 +103,7 @@ export default function QuestionsPage() {
                 </time>
               </p>
             </div>
-            {OPEN_QUESTIONS_REGISTRY.antiHubrisRules.map((rule) => (
+            {OPEN_QUESTIONS_REGISTRY.policyRules.map((rule) => (
               <div key={rule.label} className={styles.registryCell}>
                 <p className={styles.registryHead}>{rule.label}</p>
                 <p className={styles.registryDetail}>{rule.detail}</p>
@@ -130,7 +130,7 @@ export default function QuestionsPage() {
                     {QUESTION_STATUS_LABELS[question.status]}
                   </span>
                   <span className="rep-meta">
-                    Published <time dateTime={question.date}>{question.date}</time>
+                    Updated <time dateTime={question.date}>{question.date}</time>
                   </span>
                 </p>
                 <h2 id={`${question.id}-title`} className={styles.questionTitle}>
@@ -162,21 +162,32 @@ export default function QuestionsPage() {
 
               <section
                 className={styles.sectionBlock}
-                aria-labelledby={`${question.id}-naive-fixes`}
+                aria-labelledby={`${question.id}-existing`}
               >
-                <h3 id={`${question.id}-naive-fixes`} className={styles.sectionHeading}>
-                  Why naive fixes fail
+                <h3 id={`${question.id}-existing`} className={styles.sectionHeading}>
+                  What existing approaches leave open
                 </h3>
                 <ol className={styles.tripleGrid}>
-                  {question.naiveFixes.map((item, index) => (
+                  {question.existingApproaches.map((item, index) => (
                     <li key={item.approach} className={styles.subCard}>
                       <span className={styles.subCardKicker}>
-                        Failure {String(index + 1).padStart(2, "0")}
+                        Approach {String(index + 1).padStart(2, "0")}
                       </span>
                       <span className={styles.subCardTitle}>{item.approach}</span>
                       <p className={styles.subCardBody}>
-                        {renderSegments(item.failureMode, question.id)}
+                        {renderSegments(item.gap, question.id)}
                       </p>
+                      {item.citation ? (
+                        <p className={styles.subCardCite}>
+                          Ref:{" "}
+                          <a
+                            className={styles.inlineCite}
+                            href={`#${questionReferenceAnchor(question.id, item.citation.refId)}`}
+                          >
+                            {item.citation.label}
+                          </a>
+                        </p>
+                      ) : null}
                     </li>
                   ))}
                 </ol>
@@ -187,24 +198,16 @@ export default function QuestionsPage() {
                 aria-labelledby={`${question.id}-precedents`}
               >
                 <h3 id={`${question.id}-precedents`} className={styles.sectionHeading}>
-                  Known domain-specific precedents
+                  Known domain-specific precedents and adjacent literature
                 </h3>
                 <ul className={styles.tripleGrid}>
                   {question.precedents.map((precedent) => (
                     <li key={precedent.label} className={styles.subCard}>
                       <span className={styles.subCardKicker}>{precedent.domain}</span>
                       <span className={styles.subCardTitle}>{precedent.label}</span>
-                      <p className={styles.subCardBody}>{precedent.mechanism}</p>
-                      {precedent.citation ? (
-                        <p className={styles.subCardCite}>
-                          Ref:{" "}
-                          <a
-                            href={`#${questionReferenceAnchor(question.id, precedent.citation.refId)}`}
-                          >
-                            {precedent.citation.label}
-                          </a>
-                        </p>
-                      ) : null}
+                      <p className={styles.subCardBody}>
+                        {renderSegments(precedent.mechanism, question.id)}
+                      </p>
                     </li>
                   ))}
                 </ul>
@@ -219,10 +222,14 @@ export default function QuestionsPage() {
                 </h3>
                 <div className={styles.openCallout}>
                   <blockquote className={styles.openPrompt}>
-                    {renderSegments(question.openQuestion, question.id)}
+                    {renderSegments(question.openQuestionPrompt, question.id)}
                   </blockquote>
                   <div className={styles.invitationBox}>
-                    <p className={styles.invitationText}>{question.antiHubrisInvitation}</p>
+                    {question.openQuestionCriteria.map((paragraph, index) => (
+                      <p key={index} className={styles.invitationText}>
+                        {renderSegments(paragraph, question.id)}
+                      </p>
+                    ))}
                     <div className={styles.invitationActions}>
                       <a
                         className={`atl-btn atl-btn--go ${styles.externalBtn}`}
@@ -231,7 +238,7 @@ export default function QuestionsPage() {
                         Point us to prior art <span aria-hidden="true">↗</span>
                       </a>
                       <a className={styles.smallActionLink} href={NULSPEC_ISSUES_URL}>
-                        View existing GitHub issues <span aria-hidden="true">↗</span>
+                        View existing GitHub issues&nbsp;<span aria-hidden="true">↗</span>
                       </a>
                     </div>
                   </div>
@@ -240,10 +247,51 @@ export default function QuestionsPage() {
 
               <section
                 className={styles.sectionBlock}
+                aria-labelledby={`${question.id}-check-scope`}
+              >
+                <h3 id={`${question.id}-check-scope`} className={styles.sectionHeading}>
+                  Release check scope and disclosed residual limits (v{question.checkScope.version})
+                </h3>
+                <div className={styles.ledgerBox}>
+                  <ul className={styles.ledgerStats}>
+                    {question.checkScope.checks.map((item) => (
+                      <li key={item.label} className={styles.ledgerStat}>
+                        <span className={styles.ledgerStatLabel}>{item.label}</span>
+                        <span className={styles.ledgerStatFigure}>{item.figure}</span>
+                        <p className={styles.ledgerStatNote}>{item.detail}</p>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className={styles.ledgerLimitsWrap}>
+                    <p className={styles.ledgerSubhead}>
+                      Disclosed residual limits ({question.checkScope.residualLimits.length})
+                    </p>
+                    <ol className={styles.ledgerLimits}>
+                      {question.checkScope.residualLimits.map((limit) => (
+                        <li key={limit}>{limit}</li>
+                      ))}
+                    </ol>
+                  </div>
+
+                  <p className={styles.ledgerWarranty}>
+                    <strong>Non-warranty and refutation invite:</strong>{" "}
+                    {question.checkScope.nonWarranty}
+                  </p>
+                </div>
+              </section>
+
+              <section
+                className={styles.sectionBlock}
                 aria-labelledby={`${question.id}-references`}
               >
                 <h3 id={`${question.id}-references`} className={styles.sectionHeading}>
-                  Verified references ({question.references.length})
+                  Verified references ({question.references.length} / {question.references.length}{" "}
+                  Crossref-verified{" "}
+                  <time dateTime={question.referencesVerifiedOn}>
+                    {question.referencesVerifiedOn}
+                  </time>
+                  )
                 </h3>
                 <ol className={styles.refList}>
                   {question.references.map((ref) => (
@@ -268,11 +316,15 @@ export default function QuestionsPage() {
                           {ref.doiNote ? (
                             <span className={styles.refNote}>{ref.doiNote}</span>
                           ) : null}
-                          {ref.archiveUrl && ref.archiveLabel ? (
-                            <a className={styles.doiLink} href={ref.archiveUrl}>
-                              {ref.archiveLabel}&nbsp;<span aria-hidden="true">↗</span>
+                          {ref.secondaryLinks?.map((link) => (
+                            <a
+                              key={link.url}
+                              className={link.monospace ? styles.doiLink : undefined}
+                              href={link.url}
+                            >
+                              {link.label}&nbsp;<span aria-hidden="true">↗</span>
                             </a>
-                          ) : null}
+                          ))}
                         </p>
                       </div>
                     </li>
